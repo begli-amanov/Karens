@@ -182,11 +182,14 @@ a {
 
 /* Icon columns with vertical dividers (questions + approach) */
 .icon-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: var(--space-5) 0;
+  --icon-cols: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: var(--space-5);
 }
 .icon-grid__item {
+  flex: 0 0 calc(100% / var(--icon-cols));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -355,39 +358,36 @@ a {
   text-transform: uppercase;
 }
 .hero__title {
-  font-size: var(--fs-h1);
-}
-.hero__subtitle {
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
-  font-weight: 500;
-  line-height: 1.2;
+  font-size: clamp(2rem, 4vw, 3rem);
 }
 .hero__lead {
-  max-width: 30ch;
-  font-size: var(--fs-lg);
+  max-width: 46ch;
+  font-size: var(--fs-base);
 }
 .hero__location {
   display: flex;
   align-items: center;
   gap: var(--space-2);
 }
+
 .hero__media {
   position: relative;
   background: #7f7a72;
 }
+
 .hero__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
 }
-.hero__media::after {
+
+/* .hero__media::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg, var(--color-bg) 0%, transparent 28%);
-}
+} */
 .hero__note {
   position: absolute;
   z-index: 1;
@@ -564,6 +564,8 @@ a {
   }
   .hero__content {
     padding-inline: var(--gutter);
+    padding-block: var(--space-2) var(--section-y);
+    margin-top: calc(-1 * var(--space-2));
   }
   .hero__media {
     min-height: 0;
@@ -576,6 +578,12 @@ a {
     bottom: auto;
     height: 320px;
   }
+  .hero__note {
+    top: 4%;
+    left: 4%;
+    right: auto;
+    font-size: 1.35rem;
+  }
 
   .hero__inner,
   .about__grid,
@@ -586,9 +594,11 @@ a {
   .hero__media {
     order: -1;
   }
-  .hero__media::after {
+
+  /* ----- Gradients ----- */
+  /* .hero__media::after {
     background: linear-gradient(0deg, var(--color-bg) 0%, transparent 25%);
-  }
+  } */
   .about__photo {
     max-height: 380px;
   }
@@ -598,6 +608,9 @@ a {
   .cta__note {
     justify-self: center;
     text-align: center;
+  }
+  .icon-grid {
+    --icon-cols: 3;
   }
   .icon-grid__item + .icon-grid__item {
     border-left: 0;
@@ -620,6 +633,11 @@ a {
   }
   .site-nav__cta .btn {
     width: 100%;
+  }
+}
+@media (max-width: 560px) {
+  .icon-grid {
+    --icon-cols: 2;
   }
 }
 @media (max-width: 380px) {
