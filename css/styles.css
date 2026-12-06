@@ -434,13 +434,14 @@ a {
 }
 .approach a {
   text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
   text-decoration-color: var(--color-focus);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
   font-weight: bold;
+  transition: text-decoration-color var(--transition);
 }
 .approach a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-color: var(--cream-50);
 }
 
 /* Closing CTA */
